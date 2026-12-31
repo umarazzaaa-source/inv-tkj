@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TKJ Inventory Pro - Sistem inventaris aset, QR label, dan peminjaman peralatan laboratorium TKJ.">
+<meta name="theme-color" content="#0b1220">
+<title>TKJ Inventory Pro | Inventaris & Peminjaman</title>
+<style>
+:root{--bg:#0b1220;--panel:#121c2e;--panel2:#17243a;--line:#263650;--text:#e9f1ff;--muted:#91a4c1;--cyan:#4de0d0;--blue:#6b8cff;--orange:#ffb86b;--red:#ff6e83;--green:#5de0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1a3152 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,var(--cyan),#6baeff);color:#081421;font-weight:750}
+button.secondary{background:#22314a;color:var(--text);border:1px solid var(--line)}button.danger{background:#492537;color:#ffb5c2}button.small{padding:7px 10px;font-size:12px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{padding:24px 16px;background:#0d1728;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#061321;font-weight:900;font-size:18px}.brand b{font-size:16px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.nav{display:grid;gap:7px}.nav button{background:transparent;color:#9db0ca;text-align:left;border:1px solid transparent;font-weight:600}.nav button.active,.nav button:hover{background:#17263c;color:var(--cyan);border-color:#29425d}
+.sidebar-foot{position:absolute;bottom:20px;left:16px;right:16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:15px}
+main{padding:28px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.6px}.top h1{margin:7px 0 0;font-size:clamp(23px,3vw,32px)}.user{display:flex;align-items:center;gap:10px;background:#142137;border:1px solid var(--line);padding:9px 12px;border-radius:13px}.avatar{width:35px;height:35px;border-radius:10px;background:#24445a;color:var(--cyan);display:grid;place-items:center;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.box{background:linear-gradient(145deg,#15233a,#101a2b);border:1px solid var(--line);border-radius:17px;padding:19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:28px;margin:12px 0 7px}.stat .hint{font-size:12px;color:var(--cyan)}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.box{margin-bottom:16px}.boxhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.boxhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.tools input{flex:1;min-width:170px}.field{width:100%;background:#0c1626;border:1px solid #2b3b56;color:var(--text);padding:11px 12px;border-radius:10px;outline:none}.field:focus{border-color:var(--cyan)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{font-size:12px;color:var(--muted);display:grid;gap:7px}.formgrid .wide{grid-column:1/-1}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:700;padding:12px;border-bottom:1px solid var(--line)}td{padding:13px 12px;border-bottom:1px solid #202e44}tr:last-child td{border-bottom:0}.pill{padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800;white-space:nowrap}.good{background:#123a31;color:var(--green)}.warn{background:#42321f;color:var(--orange)}.bad{background:#452432;color:#ff9eb0}.empty{text-align:center;color:var(--muted);padding:30px}
+.borrow-list{display:grid;gap:10px}.borrow{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#0e192a;border:1px solid var(--line);padding:12px;border-radius:12px}.borrow b{font-size:13px}.borrow small{display:block;color:var(--muted);margin-top:5px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{min-height:76px;text-align:left}.quick button span{display:block;font-size:11px;opacity:.75;margin-top:5px}
+.modal{position:fixed;inset:0;background:#020813cc;display:none;place-items:center;padding:15px;z-index:10}.modal.open{display:grid}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:#121e31;border:1px solid #344763;border-radius:18px;padding:22px}.dialog h2{margin-top:0}.actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}.label-preview{display:flex;justify-content:center;margin:15px 0}.printlabel{background:white;color:#111;padding:12px;border:1px dashed #888;width:290px;text-align:center}.printlabel img{width:100px;height:100px}.printlabel h3{margin:5px}.printlabel p{margin:3px;font-size:12px}
+.mobilebar{display:none}.toast{position:fixed;bottom:20px;right:20px;background:#16382f;border:1px solid #2b8c6d;color:#c7ffe8;padding:13px 17px;border-radius:12px;display:none;z-index:20}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.sidebar{width:210px}.app{grid-template-columns:210px 1fr}main{padding:22px}}
+@media(max-width:680px){.app{display:block}.sidebar{display:none}.mobilebar{display:flex;overflow:auto;gap:7px;padding:10px;background:#0d1728;border-bottom:1px solid var(--line)}.mobilebar button{white-space:nowrap;padding:9px 12px}.mobilebar button.active{background:var(--cyan)}main{padding:16px}.top{align-items:flex-start}.user .usertext{display:none}.cards{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.box{padding:15px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.quick{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo">T</div><div><b>TKJ INVENTORY PRO</b><small>SMART ASSET SYSTEM</small></div></div>
+<div class="nav">
+<button class="active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+<button data-page="inventory">▤ &nbsp; Data Inventaris</button>
+<button data-page="labels">▣ &nbsp; Label QR</button>
+<button data-page="borrow">⇄ &nbsp; Peminjaman</button>
+<button data-page="users">♙ &nbsp; Pengguna Login</button>
+</div>
+<div class="sidebar-foot">● Sistem Inventaris TKJ<br><span style="color:#526782">Demo lokal • Data tersimpan di browser</span></div>
+</aside>
+<div>
+<div class="mobilebar">
+<button class="active" data-page="dashboard">Dashboard</button><button data-page="inventory">Inventaris</button><button data-page="labels">Label QR</button><button data-page="borrow">Peminjaman</button><button data-page="users">Login</button>
+</div>
+<main>
+<div class="top"><div><div class="eyebrow">LABORATORIUM TEKNIK KOMPUTER & JARINGAN</div><h1 id="pageTitle">Dashboard Inventaris</h1></div><div class="user"><div class="avatar">A</div><div class="usertext"><b>Admin TKJ</b><small style="display:block;color:var(--muted)">Administrator</small></div></div></div>
+<section id="dashboard">
+<div class="cards">
+<div class="stat"><small>Total Barang</small><strong id="totalItems">0</strong><span class="hint">↗ Inventaris tercatat</span></div>
+<div class="stat"><small>Unit Tersedia</small><strong id="totalQty">0</strong><span class="hint">↗ Total jumlah unit</span></div>
+<div class="stat"><small>Sedang Dipinjam</small><strong id="onLoan">0</strong><span class="hint">↗ Perlu pemantauan</span></div>
+<div class="stat"><small>Perlu Perhatian</small><strong id="attention">0</strong><span class="hint" style="color:var(--orange)">! Rusak / tidak tersedia</span></div>
+</div>
+<div class="layout">
+<div class="box"><div class="boxhead"><h2>Inventaris Terbaru</h2><button class="small" onclick="showPage('inventory')">Lihat semua ↗</button></div><div class="tablewrap"><table><thead><tr><th>Kode / Barang</th><th>Jumlah</th><th>Kondisi</th><th>Tahun</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+<div><div class="box"><div class="boxhead"><h2>Akses Cepat</h2><span class="muted">Quick actions</span></div><div class="quick"><button onclick="openItemModal()">＋ Tambah Barang<span>Input aset baru</span></button><button onclick="showPage('labels')">▣ Cetak QR<span>Buat label inventaris</span></button><button onclick="showPage('borrow')">⇄ Peminjaman<span>Catat barang keluar</span></button><button class="secondary" onclick="exportCSV()">⇩ Export CSV<span>Unduh data inventaris</span></button></div></div>
+<div class="box"><div class="boxhead"><h2>Aktivitas Peminjaman</h2><span class="muted">Terakhir</span></div><div id="recentLoans" class="borrow-list"></div></div></div>
+</div>
+</section>
+<section id="inventory" hidden><div class="box"><div class="boxhead"><h2>Database Inventaris TKJ</h2><button onclick="openItemModal()">＋ Barang Baru</button></div><div class="tools"><input id="searchItem" class="field" placeholder="Cari kode, nama, kategori, lokasi..." oninput="renderInventory()"><button class="secondary" onclick="exportCSV()">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Kode Inventaris</th><th>Nama Barang</th><th>Kategori</th><th>Qty</th><th>Kondisi</th><th>Tahun</th><th>Aksi</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div></section>
+<section id="labels" hidden><div class="box"><div class="boxhead"><h2>QR Label Studio</h2><span class="muted">Pilih aset untuk membuat label</span></div><p class="muted">QR menyimpan kode inventaris, nama barang, jumlah unit, dan tahun. Label bisa dicetak atau disimpan sebagai PDF dari dialog print browser.</p><div class="tools"><select id="labelItem" class="field" onchange="makeLabel()"></select><button onclick="printLabels()">⌑ Cetak Label</button></div><div id="labelPreview" class="label-preview"></div><div class="muted">Tips: gunakan kertas label/stiker, lalu scan QR dengan kamera HP.</div></div></section>
+<section id="borrow" hidden><div class="layout"><div class="box"><div class="boxhead"><h2>Form Peminjaman Siswa</h2><span class="pill good">Scan / input manual</span></div><p class="muted">Demo: pilih barang atau masukkan kode QR, lalu isi identitas peminjam.</p><form id="borrowForm"><div class="formgrid"><label class="wide">Kode inventaris / hasil scan QR<input id="borrowCode" class="field" placeholder="Contoh: TKJ-2026-0001" required></label><label class="wide">Barang<select id="borrowItem" class="field" required></select></label><label>Nama siswa<input id="borrowName" class="field" placeholder="Nama lengkap" required></label><label>Kelas<input id="borrowClass" class="field" placeholder="Contoh: XII TKJ 1" required></label><label>Jumlah dipinjam<input id="borrowQty" class="field" type="number" min="1" value="1" required></label><label>Tanggal kembali<input id="returnDate" class="field" type="date" required></label><label class="wide">Keperluan<input id="borrowPurpose" class="field" placeholder="Contoh: Praktik konfigurasi jaringan"></label></div><div class="actions"><button type="submit">＋ Simpan Peminjaman</button></div></form></div>
+<div class="box"><div class="boxhead"><h2>Daftar Peminjaman</h2><span class="muted" id="loanCount">0 catatan</span></div><div id="loanRows" class="borrow-list"></div></div></div></section>
+<section id="users" hidden><div class="box"><div class="boxhead"><h2>Daftar Pengguna Login</h2><span class="pill warn">Demo lokal</span></div><p class="muted">Pada versi demo, pengguna aktif ditampilkan sebagai sesi administrator di perangkat ini. Untuk login multi-user sungguhan dibutuhkan server, database, dan autentikasi online.</p><div class="borrow"><div><b>Admin TKJ</b><small>Administrator • Sesi demo aktif</small></div><span class="pill good">Online</span></div></div></section>
+</main>
+</div></div>
+<div class="modal" id="itemModal"><div class="dialog"><h2 id="modalTitle">Tambah Inventaris</h2><form id="itemForm"><input type="hidden" id="editId"><div class="formgrid">
+<label>Nama barang<input id="itemName" class="field" required placeholder="Contoh: Router MikroTik"></label>
+<label>Kategori<select id="itemCategory" class="field"><option>Komputer</option><option>Laptop</option><option>Networking</option><option>Peripheral</option><option>Kabel & Aksesori</option><option>Peralatan Lab</option><option>Lainnya</option></select></label>
+<label>Merek / Tipe<input id="itemBrand" class="field" placeholder="Merek dan model"></label>
+<label>Jumlah unit<input id="itemQty" class="field" type="number" min="1" value="1" required></label>
+<label>Kondisi<select id="itemCondition" class="field"><option>Baik</option><option>Rusak Ringan</option><option>Rusak Berat</option><option>Hilang</option></select></label>
+<label>Tahun pengadaan<input id="itemYear" class="field" type="number" min="2000" max="2100" value="2026" required></label>
+<label>Lokasi / Ruang<input id="itemLocation" class="field" placeholder="Lab TKJ 1"></label>
+<label>Penanggung jawab<input id="itemOwner" class="field" placeholder="Nama petugas"></label>
+<label class="wide">Catatan<input id="itemNote" class="field" placeholder="Keterangan tambahan"></label>
+</div><div class="actions"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button type="submit">Simpan Data</button></div></form></div></div>
+<div class="modal" id="scanModal"><div class="dialog"><h2>Scan QR Inventaris</h2><p class="muted">Akses kamera memerlukan HTTPS dan izin browser. Fitur scan kamera langsung belum aktif di demo offline; gunakan kode hasil scan atau input manual di form peminjaman.</p><input id="scanManual" class="field" placeholder="Masukkan kode inventaris"><div class="actions"><button class="secondary" onclick="closeScan()">Tutup</button><button onclick="useManualScan()">Gunakan Kode</button></div></div></div>
+<div id="toast" class="toast"></div>
+<script>
+const KEY='tkj_inventory_pro_v1', LOANKEY='tkj_loans_v1';
+let items=JSON.parse(localStorage.getItem(KEY)||'null')||[
+{id:1,code:'TKJ-2026-0001',name:'Router MikroTik',category:'Networking',brand:'RB941',qty:4,condition:'Baik',year:2026,location:'Lab TKJ 1',owner:'Admin TKJ',note:''},
+{id:2,code:'TKJ-2026-0002',name:'PC Laboratorium',category:'Komputer',brand:'Core i5 / 8GB',qty:20,condition:'Baik',year:2025,location:'Lab TKJ 1',owner:'Admin TKJ',note:''},
+{id:3,code:'TKJ-2026-0003',name:'Switch 24 Port',category:'Networking',brand:'TP-Link',qty:3,condition:'Rusak Ringan',year:2024,location:'Lab TKJ 2',owner:'Admin TKJ',note:'1 unit perlu pengecekan'}
+];
+let loans=JSON.parse(localStorage.getItem(LOANKEY)||'[]');
+function save(){localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(LOANKEY,JSON.stringify(loans));}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function showPage(p){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'Dashboard Inventaris',inventory:'Data Inventaris',labels:'QR Label Studio',borrow:'Peminjaman Barang',users:'Pengguna Login'};document.getElementById('pageTitle').textContent=names[p];renderAll()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function conditionClass(c){return c==='Baik'?'good':c==='Rusak Ringan'?'warn':'bad'}
+function renderAll(){document.getElementById('totalItems').textContent=items.length;document.getElementById('totalQty').textContent=items.reduce((a,b)=>a+Number(b.qty),0);document.getElementById('onLoan').textContent=loans.filter(l=>!l.returned).reduce((a,b)=>a+b.qty,0);document.getElementById('attention').textContent=items.filter(i=>i.condition!=='Baik').length;
+document.getElementById('recentRows').innerHTML=items.slice(-5).reverse().map(i=>`<tr><td><b>${i.code}</b><br><span class="muted">${i.name}</span></td><td>${i.qty}</td><td><span class="pill ${conditionClass(i.condition)}">${i.condition}</span></td><td>${i.year}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada data barang</td></tr>';
+renderInventory();fillSelects();renderLoans();document.getElementById('recentLoans').innerHTML=loans.slice(-3).reverse().map(loanCard).join('')||'<div class="empty">Belum ada peminjaman</div>'}
+function renderInventory(){let q=(document.getElementById('searchItem')?.value||'').toLowerCase();let rows=items.filter(i=>(i.code+i.name+i.category+i.location).toLowerCase().includes(q));document.getElementById('inventoryRows').innerHTML=rows.map(i=>`<tr><td><b>${i.code}</b></td><td>${i.name}<br><span class="muted">${i.brand||''}</span></td><td>${i.category}</td><td>${i.qty}</td><td><span class="pill ${conditionClass(i.condition)}">${i.condition}</span></td><td>${i.year}</td><td><button class="small secondary" onclick="editItem(${i.id})">Edit</button> <button class="small danger" onclick="deleteItem(${i.id})">Hapus</button> <button class="small" onclick="selectLabel(${i.id})">QR</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Data tidak ditemukan</td></tr>'}
+function fillSelects(){let opts=items.map(i=>`<option value="${i.id}">${i.code} — ${i.name}</option>`).join('');document.getElementById('labelItem').innerHTML=opts;document.getElementById('borrowItem').innerHTML=opts;makeLabel()}
+function openItemModal(){document.getElementById('itemForm').reset();document.getElementById('editId').value='';document.getElementById('itemYear').value=2026;document.getElementById('modalTitle').textContent='Tambah Inventaris';document.getElementById('itemModal').classList.add('open')}
+function closeModal(){document.getElementById('itemModal').classList.remove('open')}
+function editItem(id){let i=items.find(x=>x.id===id);if(!i)return;openItemModal();document.getElementById('modalTitle').textContent='Edit Inventaris';for(let [field,val] of Object.entries({editId:i.id,itemName:i.name,itemCategory:i.category,itemBrand:i.brand,itemQty:i.qty,itemCondition:i.condition,itemYear:i.year,itemLocation:i.location,itemOwner:i.owner,itemNote:i.note}))document.getElementById(field).value=val}
+document.getElementById('itemForm').onsubmit=e=>{e.preventDefault();let id=Number(document.getElementById('editId').value),old=items.find(x=>x.id===id);let year=Number(itemYear.value);let obj={id:id||Date.now(),code:old?.code||`TKJ-${year}-${String(items.length+1).padStart(4,'0')}`,name:itemName.value,category:itemCategory.value,brand:itemBrand.value,qty:Number(itemQty.value),condition:itemCondition.value,year,location:itemLocation.value,owner:itemOwner.value,note:itemNote.value};if(old)items=items.map(x=>x.id===id?obj:x);else items.push(obj);save();closeModal();renderAll();toast('Data inventaris tersimpan')}
+function deleteItem(id){if(confirm('Hapus data inventaris ini?')){items=items.filter(i=>i.id!==id);save();renderAll();toast('Data dihapus')}}
+function selectLabel(id){showPage('labels');document.getElementById('labelItem').value=id;makeLabel()}
+function qrData(i){return `INV KODE: ${i.code}\\nBARANG: ${i.name}\\nJUMLAH: ${i.qty}\\nTAHUN: ${i.year}`}
+function makeLabel(){let i=items.find(x=>x.id==document.getElementById('labelItem').value);if(!i){document.getElementById('labelPreview').innerHTML='';return}let data=encodeURIComponent(qrData(i));document.getElementById('labelPreview').innerHTML=`<div class="printlabel"><img alt="QR ${i.code}" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${data}"><h3>${i.code}</h3><p><b>${i.name}</b></p><p>Jumlah: ${i.qty} unit | Tahun: ${i.year}</p><p>${i.location||'Lab TKJ'}</p></div>`}
+function printLabels(){let content=document.getElementById('labelPreview').innerHTML;if(!content){toast('Pilih barang dahulu');return}let w=window.open('','_blank');w.document.write(`<html><head><title>Cetak Label QR</title><style>body{font-family:Arial;display:flex;flex-wrap:wrap;gap:10px}.printlabel{width:280px;border:1px dashed #aaa;text-align:center;padding:10px;color:#111;break-inside:avoid}.printlabel img{width:100px;height:100px}</style></head><body>${content}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),500)}
+function loanCard(l){return `<div class="borrow"><div><b>${l.name} • ${l.studentClass}</b><small>${l.itemName} (${l.code}) • ${l.qty} unit<br>Pengembalian: ${l.due}</small></div>${l.returned?'<span class="pill good">Kembali</span>':`<button class="small" onclick="returnLoan(${l.id})">Kembalikan</button>`}</div>`}
+function renderLoans(){document.getElementById('loanRows').innerHTML=loans.slice().reverse().map(loanCard).join('')||'<div class="empty">Belum ada catatan peminjaman</div>';document.getElementById('loanCount').textContent=loans.length+' catatan'}
+document.getElementById('borrowItem').onchange=()=>{let i=items.find(x=>x.id==borrowItem.value);if(i)borrowCode.value=i.code}
+document.getElementById('borrowCode').onchange=()=>{let i=items.find(x=>x.code.toLowerCase()===borrowCode.value.trim().toLowerCase());if(i)borrowItem.value=i.id}
+document.getElementById('borrowForm').onsubmit=e=>{e.preventDefault();let i=items.find(x=>x.id==borrowItem.value),qty=Number(borrowQty.value);if(!i||i.code!==borrowCode.value.trim()){toast('Kode inventaris tidak cocok');return}if(qty<1||qty>i.qty){toast('Jumlah melebihi stok');return}loans.push({id:Date.now(),code:i.code,itemName:i.name,itemId:i.id,qty,name:borrowName.value,studentClass:borrowClass.value,due:returnDate.value,purpose:borrowPurpose.value,returned:false});save();renderAll();e.target.reset();toast('Peminjaman berhasil dicatat')}
+function returnLoan(id){let l=loans.find(x=>x.id===id);if(l){l.returned=true;save();renderAll();toast('Status barang: sudah kembali')}}
+function exportCSV(){let csv='Kode,Nama,Kategori,Merek,Jumlah,Kondisi,Tahun,Lokasi,Penanggung Jawab\\n'+items.map(i=>[i.code,i.name,i.category,i.brand,i.qty,i.condition,i.year,i.location,i.owner].map(v=>`"${String(v||'').replaceAll('"','""')}"`).join(',')).join('\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='inventaris-tkj.csv';a.click();URL.revokeObjectURL(a.href)}
+function closeScan(){document.getElementById('scanModal').classList.remove('open')}
+function useManualScan(){borrowCode.value=scanManual.value;let i=items.find(x=>x.code===scanManual.value);if(i)borrowItem.value=i.id;closeScan();showPage('borrow')}
+renderAll();
+</script>
+</body>
+</html>
